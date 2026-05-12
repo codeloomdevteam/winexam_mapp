@@ -116,85 +116,29 @@ const CategoryCard = ({ category, eligible, eligibleInfo, onPress, onPay, onEnte
             <Text style={cardStyles.name} numberOfLines={1}>{category.name}</Text>
 
             {/* Status line */}
-            {isActive && validUntilStr && (
-              <View style={cardStyles.statusRow}>
-                <Ionicons name="checkmark-circle" size={13} color={COLORS.success} />
-                <Text style={[cardStyles.statusText, { color: COLORS.success }]}>
-                  Unlocked · Valid till {validUntilStr}
-                </Text>
-              </View>
-            )}
-            {isExpired && (
-              <View style={cardStyles.statusRow}>
-                <Ionicons name="time" size={13} color={COLORS.error} />
-                <Text style={[cardStyles.statusText, { color: COLORS.error }]}>
-                  Access expired — payment required
-                </Text>
-              </View>
-            )}
-            {!isActive && !isExpired && isPaid && (
-              <View style={cardStyles.statusRow}>
-                <Ionicons name="lock-closed" size={13} color={COLORS.gold} />
-                <Text style={[cardStyles.statusText, { color: COLORS.gold }]}>
-                  LKR {category.price?.toFixed(2)} · {category.validityDays} days access
-                </Text>
-              </View>
-            )}
-            {!isPaid && (
-              <View style={cardStyles.statusRow}>
-                <Ionicons name="gift" size={13} color={COLORS.success} />
-                <Text style={[cardStyles.statusText, { color: COLORS.success }]}>Free access</Text>
-              </View>
-            )}
+
+
+
+
           </View>
 
           {/* Right badge */}
           <View style={cardStyles.right}>
-            {isActive  && <View style={[cardStyles.badge, cardStyles.badgeActive]}><Text style={[cardStyles.badgeText, { color: COLORS.success }]}>ACTIVE</Text></View>}
-            {isExpired && <View style={[cardStyles.badge, cardStyles.badgeExpired]}><Text style={[cardStyles.badgeText, { color: COLORS.error }]}>EXPIRED</Text></View>}
-            {!isActive && !isExpired && isPaid && <View style={[cardStyles.badge, cardStyles.badgeLocked]}><Ionicons name="lock-closed" size={11} color={COLORS.gold} /><Text style={[cardStyles.badgeText, { color: COLORS.gold }]}>PREMIUM</Text></View>}
-            {!isPaid   && <View style={[cardStyles.badge, cardStyles.badgeFree]}><Text style={[cardStyles.badgeText, { color: COLORS.success }]}>FREE</Text></View>}
+
             <Ionicons name="chevron-forward" size={16} color={COLORS.textMuted} style={{ marginTop: 4 }} />
           </View>
         </View>
 
         {/* Validity progress bar for active categories */}
-        {isActive && eligibleInfo?.validUntil && eligibleInfo?.approvedAt && (
-          <View style={cardStyles.progressWrap}>
-            <ValidityBar approvedAt={eligibleInfo.approvedAt} validUntil={eligibleInfo.validUntil} />
-          </View>
-        )}
+
       </TouchableOpacity>
 
       {/* Action buttons below card */}
-      {isPaid && isActive && (
-        <TouchableOpacity style={cardStyles.actionBtnActive} onPress={onPress}>
-          <Ionicons name="play-circle" size={16} color={COLORS.success} />
-          <Text style={[cardStyles.actionBtnText, { color: COLORS.success }]}>Browse Quizzes</Text>
-        </TouchableOpacity>
-      )}
 
-      {isPaid && !isActive && !isExpired && (
-        <View style={cardStyles.actionRow}>
-          {/* Enter code if they already paid */}
-          <TouchableOpacity style={[cardStyles.actionBtnHalf, cardStyles.codeBtn]} onPress={onEnterCode}>
-            <Ionicons name="key" size={14} color={COLORS.primary} />
-            <Text style={[cardStyles.actionBtnText, { color: COLORS.primary }]}>Enter Code</Text>
-          </TouchableOpacity>
-          {/* Pay button */}
-          <TouchableOpacity style={[cardStyles.actionBtnHalf, cardStyles.payBtn]} onPress={onPay}>
-            <Ionicons name="card" size={14} color="#fff" />
-            <Text style={[cardStyles.actionBtnText, { color: '#fff' }]}>Pay & Unlock</Text>
-          </TouchableOpacity>
-        </View>
-      )}
 
-      {(isPaid && isExpired) && (
-        <TouchableOpacity style={[cardStyles.actionBtnFull, cardStyles.payBtn]} onPress={onPay}>
-          <Ionicons name="card" size={14} color="#fff" />
-          <Text style={[cardStyles.actionBtnText, { color: '#fff' }]}>Renew Payment</Text>
-        </TouchableOpacity>
-      )}
+
+
+
     </View>
   );
 };
